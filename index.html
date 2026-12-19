@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>VYRON</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#090810;--card:#181524;--text:#fff;
+ --sub:#aaa4be;--accent:#9855ff;--line:#30283e;
+}
+body.light{
+ --bg:#f3efff;--card:#fff;--text:#20182e;
+ --sub:#716783;--line:#dfd5ef;
+}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ transition:.3s;
+}
+main{
+ max-width:600px;margin:auto;
+ padding:24px 18px 120px;
+}
+header{
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:28px;
+}
+.logo{
+ font-size:27px;font-weight:1000;
+ letter-spacing:4px;color:#ad75ff;
+}
+.badge{
+ background:#8b5cf622;color:#ad75ff;
+ border-radius:20px;padding:8px 14px;font-size:12px;
+}
+.hero{
+ background:linear-gradient(135deg,#7935eb,#402186);
+ border-radius:26px;padding:25px;color:white;
+ box-shadow:0 15px 45px #7826e333;
+}
+.card{
+ background:var(--card);padding:19px;
+ border-radius:22px;margin-top:16px;
+ border:1px solid var(--line);
+}
+.avatar{
+ width:78px;height:78px;border-radius:50%;
+ background:linear-gradient(135deg,#b979ff,#5932ec);
+ display:grid;place-items:center;
+ font-size:34px;font-weight:bold;color:white;
+}
+button,input,textarea{
+ font:inherit;border:none;border-radius:15px;
+ padding:15px;width:100%;margin-top:10px;
+}
+button{
+ background:linear-gradient(120deg,#9855ff,#7036df);
+ color:white;font-weight:600;cursor:pointer;
+ transition:transform .15s;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{
+ background:var(--bg);color:var(--text);
+ border:1px solid var(--line);
+}
+textarea{min-height:110px;resize:vertical}
+.secondary{background:var(--line);color:var(--text)}
+p,small{color:var(--sub);line-height:1.5}
+.hero p{color:#e2d5ff}
+h1,h2,h3{margin:12px 0}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ max-width:600px;margin:auto;
+ background:var(--card);display:flex;
+ padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+ border-top:1px solid var(--line);
+ border-radius:24px 24px 0 0;
+}
+nav button{
+ background:none;color:var(--sub);
+ margin:0;font-size:11px;padding:10px 3px;
+}
+nav button.active{color:#ad75ff;background:#9655ff18}
+nav span{display:block;font-size:23px;margin-bottom:6px}
+section{animation:appear .3s}
+[hidden]{display:none!important}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.toast{
+ position:fixed;bottom:105px;left:50%;
+ transform:translateX(-50%);background:#7435dc;
+ padding:14px 20px;border-radius:18px;
+ color:white;max-width:90%;z-index:10;
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">VYRON</div>
+<div class="badge">⚡ BETA 0.1</div>
+</header>
+
+<section id="home">
+<div class="hero">
+<small style="color:white">ДОБРО ПОЖАЛОВАТЬ</small>
+<h1 id="greeting">Привет! 👋</h1>
+<p>Твой профиль. Твой стиль. Твой VYRON.</p>
+<button class="secondary" onclick="openPage('profile')">
+Мой профиль →
+</button>
+</div>
+<div class="card">
+<h3>🚀 Быстрый доступ</h3>
+<button onclick="openPage('accounts')">Мои аккаунты</button>
+<button class="secondary" onclick="openPage('support')">
+Связаться с поддержкой
+</button>
+</div>
+<div class="card">
+<h3>⚡ Что нового?</h3>
+<p>Первая версия VYRON. Добавлены профиль,
+настройки и сохранение данных на устройстве.</p>
+</div>
+</section>
+
+<section id="profile" hidden>
+<h2>Мой профиль</h2>
+<div class="card">
+<div class="avatar" id="avatar">V</div>
+<h2 id="displayName">Пользователь</h2>
+<small id="userID"></small>
+<input id="nickname" placeholder="Никнейм" maxlength="24">
+<textarea id="bio" placeholder="О себе" maxlength="250"></textarea>
+<button onclick="saveProfile()">Сохранить</button>
+</div>
+<div class="card">
+<h3>🔗 Привязка аккаунтов</h3>
+<button onclick="openPage('accounts')">Управление аккаунтами</button>
+</div>
+</section>
+
+<section id="accounts" hidden>
+<h2>Аккаунты</h2>
+<div class="card">
+<h3>Способы входа</h3>
+<p>Подключение официальной авторизации ожидается.</p>
+<button disabled>G　Google — не подключено</button>
+<button disabled>♪　TikTok — не подключено</button>
+<button disabled>Apple ID — не подключено</button>
+<button disabled>✉️　Электронная почта</button>
+<p>Сейчас используется локальный профиль.</p>
+</div>
+</section>
+
+<section id="support" hidden>
+<h2>🎧 Поддержка</h2>
+<div class="card">
+<h3>Новое обращение</h3>
+<input id="subject" placeholder="Тема обращения" maxlength="100">
+<textarea id="message" placeholder="Опиши проблему..."
+maxlength="2000"></textarea>
+<button onclick="saveTicket()">Сохранить черновик</button>
+<p>Черновики хранятся только на устройстве.
+Сервер поддержки пока не подключён.</p>
+</div>
+<div class="card">
+<h3>Мои черновики</h3>
+<div id="tickets"></div>
+</div>
+<div class="card">
+<h3>Частые вопросы</h3>
+<details>
+<summary>Как изменить ник?</summary>
+<p>Открой профиль, измени ник и нажми «Сохранить».</p>
+</details>
+<br>
+<details>
+<summary>Как установить на iPhone?</summary>
+<p>Safari → Поделиться → На экран «Домой».</p>
+</details>
+</div>
+</section>
+
+<section id="settings" hidden>
+<h2>Настройки</h2>
+<div class="card">
+<h3>🎨 Оформление</h3>
+<button onclick="toggleTheme()">Сменить тему</button>
+</div>
+<div class="card">
+<h3>🔒 Аккаунт</h3>
+<button onclick="openPage('accounts')">Привязанные аккаунты</button>
+<button class="secondary" onclick="openPage('support')">
+Техническая поддержка
+</button>
+</div>
+<div class="card">
+<h3>О приложении</h3>
+<p>VYRON v0.1 Beta<br>Локальная версия</p>
+<button style="background:#b72f50" onclick="resetData()">
+Удалить локальные данные
+</button>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-page="home" onclick="openPage('home')">
+<span>⌂</span>Главная</button>
+<button data-page="profile" onclick="openPage('profile')">
+<span>👤</span>Профиль</button>
+<button data-page="support" onclick="openPage('support')">
+<span>🎧</span>Поддержка</button>
+<button data-page="settings" onclick="openPage('settings')">
+<span>⚙️</span>Настройки</button>
+</nav>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('vyron')||'null')||{
+ name:'Пользователь',
+ bio:'',
+ id:Math.floor(100000+Math.random()*900000),
+ light:false,
+ tickets:[]
+};
+
+function store(){
+ localStorage.setItem('vyron',JSON.stringify(data));
+}
+
+function openPage(id){
+ document.querySelectorAll('section').forEach(s=>{
+  s.hidden=s.id!==id;
+ });
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+ window.scrollTo(0,0);
+}
+
+let timer;
+function notify(text){
+ $('toast').textContent=text;
+ $('toast').hidden=false;
+ clearTimeout(timer);
+ timer=setTimeout(()=>$('toast').hidden=true,2300);
+}
+
+function render(){
+ $('greeting').textContent='Привет, '+data.name+'! 👋';
+ $('displayName').textContent=data.name;
+ $('nickname').value=data.name;
+ $('bio').value=data.bio;
+ $('avatar').textContent=Array.from(data.name)[0].toUpperCase();
+ $('userID').textContent='Локальный ID: '+data.id;
+ document.body.classList.toggle('light',data.light);
+ $('tickets').replaceChildren();
+ if(!data.tickets.length){
+  $('tickets').textContent='Черновиков пока нет';
+ }
+ data.tickets.forEach(t=>{
+  const item=document.createElement('div');
+  item.className='card';
+  const title=document.createElement('strong');
+  title.textContent=t.subject;
+  const text=document.createElement('p');
+  text.textContent=t.message;
+  item.append(title,text);
+  $('tickets').append(item);
+ });
+}
+
+function saveProfile(){
+ const name=$('nickname').value.trim();
+ if(!name)return notify('Введи никнейм');
+ data.name=name;
+ data.bio=$('bio').value;
+ store();
+ render();
+ notify('Профиль сохранён ✓');
+}
+
+function toggleTheme(){
+ data.light=!data.light;
+ store();
+ document.body.classList.toggle('light',data.light);
+}
+
+function saveTicket(){
+ const subject=$('subject').value.trim();
+ const message=$('message').value.trim();
+ if(!subject||!message)return notify('Заполни оба поля');
+ data.tickets.unshift({subject,message});
+ store();
+ render();
+ $('subject').value='';
+ $('message').value='';
+ notify('Черновик сохранён ✓');
+}
+
+function resetData(){
+ if(confirm('Удалить профиль и все черновики с устройства?')){
+  localStorage.removeItem('vyron');
+  location.reload();
+ }
+}
+
+store();
+render();
+</script>
+</body>
+</html>
